@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Age Calculator</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#dfe4ea;
+    transition:0.4s;
+}
+
+.dark{
+    background:#111;
+    color:white;
+}
+
+.app{
+    max-width:420px;
+    margin:auto;
+    min-height:100vh;
+    padding-bottom:120px;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#ff0000,#a80000);
+    color:white;
+    padding:15px;
+    border-bottom-left-radius:120px 40px;
+    border-bottom-right-radius:120px 40px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.menu,
+.mode{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.logo{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:white;
+    color:red;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CARDS */
+
+.card{
+    background:white;
+    margin:20px;
+    padding:18px;
+    border-radius:18px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.dark .card{
+    background:#1e1e1e;
+}
+
+.label{
+    font-size:14px;
+    color:#777;
+    margin-bottom:12px;
+    font-weight:bold;
+}
+
+.date-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.icon{
+    width:55px;
+    height:55px;
+    border-radius:12px;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:26px;
+}
+
+.date-text h3{
+    color:#0d2f8b;
+    font-size:26px;
+}
+
+input{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:20px;
+    color:#0d2f8b;
+    font-weight:bold;
+}
+
+/* BUTTON */
+
+.btn{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:#ff7300;
+    color:white;
+    border:none;
+    padding:20px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* RESULT */
+
+.result{
+    display:none;
+    padding:20px;
+}
+
+.result.active{
+    display:block;
+}
+
+/* COUNTDOWN */
+
+.countdown-title{
+    color:#b30000;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.countdown-box{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.count-item{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.count-item h2{
+    color:#ff3300;
+    font-size:28px;
+}
+
+.count-item p{
+    color:#0d2f8b;
+    font-weight:bold;
+}
+
+.dark .count-item{
+    background:#1e1e1e;
+}
+
+.dark .count-item p{
+    color:white;
+}
+
+/* COMPLETE AGE */
+
+.result-card{
+    background:linear-gradient(135deg,#8b0000,#ff0000);
+    color:white;
+    padding:20px;
+    border-radius:20px;
+    margin-top:10px;
+}
+
+.complete-age{
+    color:#ffcc00;
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.big-age{
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.stats{
+    line-height:2;
+    font-size:18px;
+}
+
+.stats span{
+    color:#ffcc00;
+    font-weight:bold;
+}
+
+/* EXTRA INFO */
+
+.extra-title{
+    margin-top:25px;
+    margin-bottom:12px;
+    color:#b30000;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.info{
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.row{
+    display:flex;
+}
+
+.row div{
+    flex:1;
+    padding:15px;
+    font-weight:bold;
+}
+
+.row div:first-child{
+    background:#cc3300;
+    color:white;
+}
+
+.row div:last-child{
+    background:#fff5f5;
+    color:#8b0000;
+    text-align:right;
+}
+
+.dark .row div:last-child{
+    background:#222;
+    color:white;
+}
+
+/* BUTTONS */
+
+.action-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.action-buttons button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    font-weight:bold;
+    color:#0d2f8b;
+}
+
+.dark .action-buttons button{
+    background:#1e1e1e;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="topbar">
+
+        <div class="menu">
+            <i class="fa fa-bars"></i>
+        </div>
+
+        <div class="title">
+
+            <div class="logo">
+                <i class="fa fa-user"></i>
+            </div>
+
+            Age Calculator
+
+        </div>
+
+        <div class="mode" onclick="toggleMode()">
+            <i class="fa fa-moon"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CURRENT DATE -->
+
+<div class="card">
+
+    <div class="label">
+        CURRENT DATE
+    </div>
+
+    <div class="date-box">
+
+        <div class="icon">
+            📅
+        </div>
+
+        <div class="date-text">
+
+            <small>TODAY</small>
+
+            <h3 id="todayDate"></h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BIRTH DATE -->
+
+<div class="card">
+
+    <div class="label">
+        BIRTH DATE
+    </div>
+
+    <div class="date-box">
+
+        <div class="icon">
+            🎂
+        </div>
+
+        <div class="date-text">
+
+            <small>DATE OF BIRTH</small>
+            <br>
+
+            <input type="date" id="dob">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RESULT -->
+
+<div class="result" id="result">
+
+    <!-- COUNTDOWN -->
+
+    <div class="countdown-title">
+        🎂 Next Birthday Countdown
+    </div>
+
+    <div class="countdown-box">
+
+        <div class="count-item">
+            <h2 id="countDays">0</h2>
+            <p>Days</p>
+        </div>
+
+        <div class="count-item">
+            <h2 id="countHours">0</h2>
+            <p>Hours</p>
+        </div>
+
+        <div class="count-item">
+            <h2 id="countMinutes">0</h2>
+            <p>Minutes</p>
+        </div>
+
+        <div class="count-item">
+            <h2 id="countSeconds">0</h2>
+            <p>Seconds</p>
+        </div>
+
+    </div>
+
+    <!-- COMPLETE AGE -->
+
+    <div class="result-card">
+
+        <div class="complete-age">
+            🥳 Your Complete Age
+        </div>
+
+        <div class="big-age" id="ageText">
+            0 Years
+        </div>
+
+        <div class="stats">
+
+            <span id="years2">0</span> Years <br>
+
+            <span id="months2">0</span> Months <br>
+
+            <span id="weeks2">0</span> Weeks <br>
+
+            <span id="days2">0</span> Days <br>
+
+            <span id="hours2">0</span> Hours <br>
+
+            <span id="minutes2">0</span> Minutes <br>
+
+            <span id="seconds2">0</span> Seconds
+
+        </div>
+
+    </div>
+
+    <!-- EXTRA INFO -->
+
+    <div class="extra-title">
+        Extra Information
+    </div>
+
+    <div class="info">
+
+        <div class="row">
+            <div>Years</div>
+            <div id="years">0</div>
+        </div>
+
+        <div class="row">
+            <div>Months</div>
+            <div id="months">0</div>
+        </div>
+
+        <div class="row">
+            <div>Weeks</div>
+            <div id="weeks">0</div>
+        </div>
+
+        <div class="row">
+            <div>Days</div>
+            <div id="days">0</div>
+        </div>
+
+        <div class="row">
+            <div>Hours</div>
+            <div id="hours">0</div>
+        </div>
+
+        <div class="row">
+            <div>Minutes</div>
+            <div id="minutes">0</div>
+        </div>
+
+        <div class="row">
+            <div>Seconds</div>
+            <div id="seconds">0</div>
+        </div>
+
+        <div class="row">
+            <div>Star</div>
+            <div id="starSign">-</div>
+        </div>
+
+        <div class="row">
+            <div>Born Day</div>
+            <div id="bornDay">-</div>
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="action-buttons">
+
+        <button>⬅ Back</button>
+
+        <button>📋 Copy</button>
+
+        <button>↗ Share</button>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- BUTTON -->
+
+<button class="btn" onclick="calculateAge()">
+    Calculate
+</button>
+
+<script>
+
+/* TODAY DATE */
+
+let today = new Date();
+
+document.getElementById("todayDate").innerHTML =
+today.toLocaleDateString();
+
+/* DARK MODE */
+
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+/* STAR SIGN */
+
+function getStarSign(day, month){
+
+    if((month==1 && day>=20) || (month==2 && day<=18))
+    return "Aquarius ♒";
+
+    if((month==2 && day>=19) || (month==3 && day<=20))
+    return "Pisces ♓";
+
+    if((month==3 && day>=21) || (month==4 && day<=19))
+    return "Aries ♈";
+
+    if((month==4 && day>=20) || (month==5 && day<=20))
+    return "Taurus ♉";
+
+    if((month==5 && day>=21) || (month==6 && day<=20))
+    return "Gemini ♊";
+
+    if((month==6 && day>=21) || (month==7 && day<=22))
+    return "Cancer ♋";
+
+    if((month==7 && day>=23) || (month==8 && day<=22))
+    return "Leo ♌";
+
+    if((month==8 && day>=23) || (month==9 && day<=22))
+    return "Virgo ♍";
+
+    if((month==9 && day>=23) || (month==10 && day<=22))
+    return "Libra ♎";
+
+    if((month==10 && day>=23) || (month==11 && day<=21))
+    return "Scorpio ♏";
+
+    if((month==11 && day>=22) || (month==12 && day<=21))
+    return "Sagittarius ♐";
+
+    return "Capricorn ♑";
+}
+
+/* CALCULATE AGE */
+
+function calculateAge(){
+
+    let dob =
+    document.getElementById("dob").value;
+
+    if(dob==""){
+        alert("Please select birth date");
+        return;
+    }
+
+    let birthDate =
+    new Date(dob);
+
+    let today =
+    new Date();
+
+    let years =
+    today.getFullYear() -
+    birthDate.getFullYear();
+
+    let months =
+    years*12 +
+    (today.getMonth() -
+    birthDate.getMonth());
+
+    let days =
+    Math.floor(
+    (today-birthDate)/
+    (1000*60*60*24)
+    );
+
+    let weeks =
+    Math.floor(days/7);
+
+    let hours =
+    days*24;
+
+    let minutes =
+    hours*60;
+
+    let seconds =
+    minutes*60;
+
+    /* NEXT BIRTHDAY */
+
+    let nextBirthday =
+    new Date(
+    today.getFullYear(),
+    birthDate.getMonth(),
+    birthDate.getDate()
+    );
+
+    if(today > nextBirthday){
+        nextBirthday.setFullYear(
+        today.getFullYear()+1
+        );
+    }
+
+    let diff =
+    nextBirthday - today;
+
+    let countDays =
+    Math.floor(diff/(1000*60*60*24));
+
+    let countHours =
+    Math.floor(diff/(1000*60*60))%24;
+
+    let countMinutes =
+    Math.floor(diff/(1000*60))%60;
+
+    let countSeconds =
+    Math.floor(diff/1000)%60;
+
+    document.getElementById("countDays").innerHTML =
+    countDays;
+
+    document.getElementById("countHours").innerHTML =
+    countHours;
+
+    document.getElementById("countMinutes").innerHTML =
+    countMinutes;
+
+    document.getElementById("countSeconds").innerHTML =
+    countSeconds;
+
+    /* STAR SIGN */
+
+    let star =
+    getStarSign(
+    birthDate.getDate(),
+    birthDate.getMonth()+1
+    );
+
+    /* BORN DAY */
+
+    let bornDay =
+    birthDate.toLocaleString(
+    'en-us',
+    {weekday:'long'}
+    );
+
+    /* SHOW DATA */
+
+    document.getElementById("ageText").innerHTML =
+    years + " Years Old 🎉";
+
+    document.getElementById("years").innerHTML =
+    years;
+
+    document.getElementById("months").innerHTML =
+    months;
+
+    document.getElementById("weeks").innerHTML =
+    weeks;
+
+    document.getElementById("days").innerHTML =
+    days;
+
+    document.getElementById("hours").innerHTML =
+    hours;
+
+    document.getElementById("minutes").innerHTML =
+    minutes;
+
+    document.getElementById("seconds").innerHTML =
+    seconds;
+
+    document.getElementById("years2").innerHTML =
+    years;
+
+    document.getElementById("months2").innerHTML =
+    months;
+
+    document.getElementById("weeks2").innerHTML =
+    weeks;
+
+    document.getElementById("days2").innerHTML =
+    days;
+
+    document.getElementById("hours2").innerHTML =
+    hours;
+
+    document.getElementById("minutes2").innerHTML =
+    minutes;
+
+    document.getElementById("seconds2").innerHTML =
+    seconds;
+
+    document.getElementById("starSign").innerHTML =
+    star;
+
+    document.getElementById("bornDay").innerHTML =
+    bornDay;
+
+    document.getElementById("result")
+    .classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>

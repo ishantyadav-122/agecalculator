@@ -1,0 +1,32 @@
+.countdown-box{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.count-item{
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.count-item h2{
+    color:#ff3300;
+    font-size:28px;
+}
+
+.count-item p{
+    color:#0d2f8b;
+    font-weight:bold;
+}
+
+.dark .count-item{
+    background:#1e1e1e;
+}
+
+.dark .count-item p{
+    color:white;
+}
